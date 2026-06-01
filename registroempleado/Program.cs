@@ -14,10 +14,10 @@ void agregarEmpleado(int pos)
     Console.WriteLine("registro guardado satisfactoriamente");
     Console.ReadKey();
     Console.ResetColor();
-    
 }
 void mostrarDatos(int pos)
 {
+
     Console.WriteLine("mostrar registros");
     for(int i = 0; i < pos; i++)
     {
@@ -29,12 +29,12 @@ void mostrarDatos(int pos)
 int menu()
 {
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.Clear();    
     Console.WriteLine("1.agregar \n2.mostrar \n3 guardar \n4.salir \nDigite su opción: ");
     Console.ForegroundColor = ConsoleColor.Blue;
     int op = int.Parse(Console.ReadLine()!);
     Console.ResetColor();
     return op;
+    
 }
 
 void guardarEmpleados(int pos)
@@ -54,7 +54,13 @@ void guardarEmpleados(int pos)
 int main()
 {
     int op = 0, i = 0;
+    Console.Write("cargando");
+    for(int j = 0; j < 10; j++)
+    {
+        Thread.Sleep(1000);
+        Console.Write(".");
 
+    }
     do
     {
         Console.WriteLine($"registro: {i + 1}");
