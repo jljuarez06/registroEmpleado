@@ -14,13 +14,34 @@ void agregarEmpleado(int pos)
     Console.WriteLine("registro guardado satisfactoriamente");
     Console.ResetColor();
 }
+void mostrarDatos(int pos)
+{
+    Console.WriteLine("mostrar registros");
+    for(int i = 0; i < pos; i++)
+    {
+        Console.WriteLine($"Nombre: {empleados[i].Nombres} \nApellidos: {empleados[i].Apellidos} \nCargo: {empleados[i].Cargo} \nSalario: {empleados[i].Salario}");
+    }
+}
 
 int menu()
 {
-    Console.WriteLine("1.agregar \n2.mostrar \n3 eliminar \n4.salir \nDigite su opción: ");
+    Console.WriteLine("1.agregar \n2.mostrar \n3 guardar \n4.salir \nDigite su opción: ");
     int op = int.Parse(Console.ReadLine()!);
     return op;
 }
+
+void guardarEmpleados(int pos)
+{
+    StreamWriter archivo = new StreamWriter("C:\\semana 12\\empleados.csv");
+    for(int i = 0; i < pos; i++)
+    {
+        archivo.WriteLine($"{empleados[i].Nombres}; {empleados[i].Apellidos}; {empleados[i].Cargo}; {empleados[i].Salario}");
+    }
+    archivo.Close();
+    Console.WriteLine("registros guardados.");
+}
+
+
 
 int main()
 {
@@ -34,6 +55,16 @@ int main()
         {
             case 1:
                 agregarEmpleado(i++);
+                break;
+            case 2:
+                mostrarDatos(i);
+                break;
+            case 3:
+                guardarEmpleados(i);
+                break;
+            default:
+            
+                Console.WriteLine("opcion invalidad");
                 break;
         }
     } while (op != 4);
