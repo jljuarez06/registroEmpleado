@@ -12,7 +12,9 @@ void agregarEmpleado(int pos)
     empleados[pos].Salario = double.Parse(Console.ReadLine()!);
     Console.ForegroundColor = ConsoleColor.Green;
     Console.WriteLine("registro guardado satisfactoriamente");
+    Console.ReadKey();
     Console.ResetColor();
+    
 }
 void mostrarDatos(int pos)
 {
@@ -21,12 +23,17 @@ void mostrarDatos(int pos)
     {
         Console.WriteLine($"Nombre: {empleados[i].Nombres} \nApellidos: {empleados[i].Apellidos} \nCargo: {empleados[i].Cargo} \nSalario: {empleados[i].Salario}");
     }
+    Console.ReadKey();
 }
 
 int menu()
 {
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.Clear();    
     Console.WriteLine("1.agregar \n2.mostrar \n3 guardar \n4.salir \nDigite su opción: ");
+    Console.ForegroundColor = ConsoleColor.Blue;
     int op = int.Parse(Console.ReadLine()!);
+    Console.ResetColor();
     return op;
 }
 
@@ -39,6 +46,7 @@ void guardarEmpleados(int pos)
     }
     archivo.Close();
     Console.WriteLine("registros guardados.");
+    Console.ReadKey();
 }
 
 
