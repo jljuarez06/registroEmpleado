@@ -1,27 +1,29 @@
-﻿
+﻿using System.Runtime.Serialization.Formatters;
+
 Empleado[] empleados = new Empleado[10];
+
 void agregarEmpleado(int pos)
 {
-    Console.Write("Nombre:");
-    empleados[pos].Nombres = Console.ReadLine()!;
-    Console.Write("Apellido: ");
-    empleados[pos].Apellidos = Console.ReadLine()!;
+    Console.Write("Nombres: ");
+    empleados[pos].nombres = Console.ReadLine()!;
+    Console.Write("Apellidos: ");
+    empleados[pos].apellidos = Console.ReadLine()!;
     Console.Write("Cargo: ");
-    empleados[pos].Cargo = Console.ReadLine()!;
+    empleados[pos].cargo = Console.ReadLine()!;
     Console.Write("Salario: ");
-    empleados[pos].Salario = double.Parse(Console.ReadLine()!);
+    empleados[pos].salario = Double.Parse(Console.ReadLine()!);
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine("registro guardado satisfactoriamente");
+    Console.WriteLine("Registro guardado satisfactoriamente");
     Console.ReadKey();
     Console.ResetColor();
 }
+
 void mostrarDatos(int pos)
 {
-
-    Console.WriteLine("mostrar registros");
-    for(int i = 0; i < pos; i++)
+    Console.WriteLine("Mostrar registros");
+    for (int i = 0; i < pos; i++)
     {
-        Console.WriteLine($"Nombre: {empleados[i].Nombres} \nApellidos: {empleados[i].Apellidos} \nCargo: {empleados[i].Cargo} \nSalario: {empleados[i].Salario}");
+        Console.WriteLine($"Nombre: {empleados[i].nombres} \nApellidos: {empleados[i].apellidos} \nCargo: {empleados[i].cargo} \nSalario: {empleados[i].salario}");
     }
     Console.ReadKey();
 }
@@ -29,41 +31,42 @@ void mostrarDatos(int pos)
 int menu()
 {
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine("1.agregar \n2.mostrar \n3 guardar \n4.salir \nDigite su opción: ");
+    Console.Clear();
+    Console.Write("1. Agregar \n2. Mostrar \n3. Guardar \n4.Salir \nDigite su opcion: ");
     Console.ForegroundColor = ConsoleColor.Blue;
-    int op = int.Parse(Console.ReadLine()!);
+    int op = int.Parse(Console.ReadLine());
     Console.ResetColor();
     return op;
-    
 }
 
 void guardarEmpleados(int pos)
 {
-    StreamWriter archivo = new StreamWriter("C:\\semana 12\\empleados.csv");
-    for(int i = 0; i < pos; i++)
+    StreamWriter archivo = new StreamWriter("C:\\Programacion\\empleados.csv");
+    for (int i = 0; i < pos; i++)
     {
-        archivo.WriteLine($"{empleados[i].Nombres}; {empleados[i].Apellidos}; {empleados[i].Cargo}; {empleados[i].Salario}");
+        archivo.WriteLine($"{empleados[i].nombres}; {empleados[i].apellidos}; {empleados[i].cargo}; {empleados[i].salario}");
     }
     archivo.Close();
-    Console.WriteLine("registros guardados.");
+    Console.WriteLine("Registros guardados.");
     Console.ReadKey();
 }
-
-
 
 int main()
 {
     int op = 0, i = 0;
-    Console.Write("cargando");
-    for(int j = 0; j < 10; j++)
+
+    Console.Write("Cargando");
+    for (int j = 0; j < 10; j++)
     {
         Thread.Sleep(1000);
         Console.Write(".");
 
     }
+    Console.WriteLine("\n He terminado de cargar.");
+
     do
     {
-        Console.WriteLine($"registro: {i + 1}");
+        Console.WriteLine($"Registro # {i + 1}");
         op = menu();
         switch (op)
         {
@@ -77,20 +80,22 @@ int main()
                 guardarEmpleados(i);
                 break;
             default:
-            
-                Console.WriteLine("opcion invalidad");
+                Console.WriteLine("Opción invalida....");
                 break;
+
         }
     } while (op != 4);
+
     return 0;
 }
 
 main();
 
+
 struct Empleado
 {
-    public string Nombres;
-    public string Apellidos;
-    public string Cargo;
-    public double Salario;
+    public string nombres;
+    public string apellidos;
+    public string cargo;
+    public double salario;
 }
